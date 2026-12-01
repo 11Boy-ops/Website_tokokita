@@ -13,7 +13,7 @@ Kolom **Sesuai?** dan **Bukti** diisi saat pengujian (nomor gambar pada laporan)
 | 6 | 3f | Pelanggan › Sebaran kota | Jakarta 2; Bandung, Malang, Yogyakarta, Semarang masing-masing 1 | ☑ Ya ☐ Tidak | [Screenshot 3f](screenshots/3f_sebaran_kota.jpeg) |
 | 7 | 3g | Dasbor – Pendapatan per Kategori (selesai) | Elektronik Rp18.750.000 · Fashion Rp1.775.000 · Alat Tulis Rp125.000 | ☑ Ya ☐ Tidak | [Screenshot 3g](screenshots/3c_3d_3g_3i_dashboard.jpeg) |
 | 8 | 3h | Dasbor – grafik pendapatan bulanan (tanpa batal) | Jan 7,65 · Feb 0,98 · Mar 3,35 · Apr 0 · Mei 0 · Jun 1,07 · Jul 0 · Agu 0 · Sep 1,45 · Okt 7,60 · Nov 2,44 (juta Rp); Tabel 5 tampil di bawah grafik | ☑ Ya ☐ Tidak | [Screenshot 3h](screenshots/3h_pendapatan_bulanan.jpeg) |
-| 9 | 3i | Dasbor / Pelanggan › Belum pernah memesan | Dimas Ardian – dimas@mail.com | ☐ Ya ☐ Tidak | Gbr. |
+| 9 | 3i | Dasbor / Pelanggan › Belum pernah memesan | Dimas Ardian – dimas@mail.com | ☑ Ya ☐ Tidak | [Screenshot 3i](screenshots/3c_3d_3g_3i_dashboard.jpeg) |
 | 10 | 3j | Admin `admin/pesanan` – centang "Hanya > 3 jenis produk"; detail #1002 | Hanya #1002 Yoga Pratama, 4 jenis; total Rp980.000 | ☐ Ya ☐ Tidak | Gbr. |
 | 11 | 3b | Detail pesanan #1007 | Laptop memakai Rp7.300.000 (harga historis), bukan Rp7.500.000 | ☐ Ya ☐ Tidak | Gbr. |
 | 12 | 5.4 | Dasbor – kartu ringkasan | Jumlah Pesanan 8 · Pendapatan Rp24,54 jt · Pelanggan 6 · Produk tak laku 1 | ☐ Ya ☐ Tidak | Gbr. |
