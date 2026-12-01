@@ -9,7 +9,7 @@ Kolom **Sesuai?** dan **Bukti** diisi saat pengujian (nomor gambar pada laporan)
 | 2 | 3b | Admin `admin/pesanan` | 8 pesanan; total: 1001 Rp7.650.000 · 1002 Rp980.000 · 1003 Rp3.350.000 · 1004 Rp7.500.000 · 1005 Rp1.070.000 · 1006 Rp1.450.000 · 1007 Rp7.600.000 · 1008 Rp2.440.000 | ☐ Ya ☐ Tidak | Gbr. |
 | 3 | 3c | Dasbor – 5 Produk Terlaris | Buku Catatan A5 15 · Kaos Polos 9 · Mouse Nirkabel 4 · Laptop 14 inci 3 · Sepatu Lari 3 | ☑ Ya ☐ Tidak | [Screenshot 3c](screenshots/3c_3d_3g_3i_dashboard.jpeg) | 
 | 4 | 3d | Dasbor / Pelanggan › Prioritas | Rina Marlina Rp18.600.000 | ☑ Ya ☐ Tidak | [Screenshot 3d](screenshots/3c_3d_3g_3i_dashboard.jpeg) |
-| 5 | 3e | Dasbor (kartu "Produk tak laku") / Produk (penanda) | Tas Ransel (belum pernah dipesan); kartu bernilai 1 | ☐ Ya ☐ Tidak | Gbr. |
+| 5 | 3e | Dasbor (kartu "Produk tak laku") / Produk (penanda) | Tas Ransel (belum pernah dipesan); kartu bernilai 1 | ☑ Ya ☐ Tidak | [Screenshot Dasbor](screenshots/3e_5.4_ringkasan_dashboard.jpeg), [Screenshot Produk](screenshots/3e_produk_belum_dipesan.jpeg) |
 | 6 | 3f | Pelanggan › Sebaran kota | Jakarta 2; Bandung, Malang, Yogyakarta, Semarang masing-masing 1 | ☐ Ya ☐ Tidak | Gbr. |
 | 7 | 3g | Dasbor – Pendapatan per Kategori (selesai) | Elektronik Rp18.750.000 · Fashion Rp1.775.000 · Alat Tulis Rp125.000 | ☐ Ya ☐ Tidak | Gbr. |
 | 8 | 3h | Dasbor – grafik pendapatan bulanan (tanpa batal) | Jan 7,65 · Feb 0,98 · Mar 3,35 · Apr 0 · Mei 0 · Jun 1,07 · Jul 0 · Agu 0 · Sep 1,45 · Okt 7,60 · Nov 2,44 (juta Rp); Tabel 5 tampil di bawah grafik | ☐ Ya ☐ Tidak | Gbr. |
