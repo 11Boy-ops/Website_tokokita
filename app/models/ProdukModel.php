@@ -1,3 +1,4 @@
+
 <?php
 /** Seluruh query yang berkaitan dengan tabel produk. */
 final class ProdukModel
@@ -49,7 +50,46 @@ final class ProdukModel
         return Database::one('SELECT * FROM produk WHERE id_produk = ?', [$id]);
     }
 
-    /** Admin: daftar produk + penanda "belum pernah dipesan" (LEFT JOIN + COUNT). */
+    /**
+     * Admin: daftar produk dan penanda "belum pernah dipesan".
+     *
+     * Dokumentasi Soal 3e - LEFT JOIN dan COUNT
+     *
+     * 1. LEFT JOIN digunakan untuk menampilkan seluruh data
+     *    dari tabel produk, termasuk produk yang belum memiliki
+     *    pasangan data pada tabel detail_pesanan.
+     *
+     * 2. Jika suatu produk belum pernah dipesan, kolom dari
+     *    tabel detail_pesanan akan bernilai NULL.
+     *
+     * 3. COUNT(d.id_pesanan) menghitung jumlah baris detail
+     *    pesanan yang memiliki id_pesanan tidak NULL.
+     *    Produk yang belum pernah dipesan menghasilkan nilai 0.
+     *
+     * 4. COUNT(d.id_pesanan) digunakan, bukan COUNT(*),
+     *    karena COUNT(*) tetap menghitung baris hasil LEFT JOIN
+     *    meskipun tidak terdapat pasangan data pesanan.
+     *
+     * 5. GROUP BY mengelompokkan data berdasarkan produk
+     *    sehingga jumlah pesanan dihitung untuk setiap produk.
+     *
+     * 6. HAVING COUNT(d.id_pesanan) = 0 digunakan untuk
+     *    menyaring hasil agregasi agar hanya menampilkan
+     *    produk yang belum pernah dipesan.
+     *
+     * 7. LEFT JOIN pada produk_nonaktif digunakan untuk
+     *    mengetahui status aktif atau nonaktif suatu produk.
+     *
+     * Catatan:
+     * COUNT menghitung jumlah kemunculan produk pada detail
+     * pesanan, bukan total unit barang yang terjual.
+     *
+     * Contoh hasil pengujian:
+     * ID Produk       : P08
+     * Nama Produk     : Tas Ransel
+     * Jumlah Dipesan  : 0
+     * Keterangan      : Belum pernah dipesan
+     */
     public static function daftarAdmin(string $q = '', bool $hanyaTakLaku = false): array
     {
         $sql = "-- Soal 3e: penanda produk yang belum pernah dipesan (jumlah_dipesan = 0)
@@ -67,7 +107,25 @@ final class ProdukModel
         return Database::all($sql, ['q1' => $like, 'q2' => $like]);
     }
 
-    /** Dasbor: nama produk yang tidak pernah dipesan. */
+    /**
+     * Dasbor: nama produk yang tidak pernah dipesan.
+     *
+     * Dokumentasi Soal 3e - LEFT JOIN dan IS NULL
+     *
+     * LEFT JOIN menggabungkan tabel produk dengan tabel
+     * detail_pesanan berdasarkan id_produk.
+     *
+     * Seluruh produk tetap ditampilkan dalam hasil JOIN,
+     * termasuk produk yang tidak memiliki riwayat pesanan.
+     *
+     * WHERE d.id_produk IS NULL menyaring produk yang
+     * tidak mempunyai pasangan pada tabel detail_pesanan.
+     *
+     * Query ini dapat menemukan produk yang belum pernah
+     * dipesan tanpa menggunakan subquery.
+     *
+     * Berdasarkan data awal, hasilnya adalah Tas Ransel (P08).
+     */
     public static function tidakPernahDipesan(): array
     {
         return Database::all(
