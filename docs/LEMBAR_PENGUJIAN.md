@@ -31,3 +31,107 @@ Kolom **Sesuai?** dan **Bukti** diisi saat pengujian (nomor gambar pada laporan)
 | 24 | 2.6 | Daftar pelanggan > 10 baris | Paginasi muncul (10 baris/halaman) | ☑ Ya ☐ Tidak | [Halaman 1](screenshots/24_paginasi_halaman1.png), [Halaman 2](screenshots/24_paginasi_halaman2.png) |
 
 > Pengujian otomatis (opsional, `tests/uji_otomatis.py`) memverifikasi baris 1–12 dan 13–24 secara terprogram.
+
+---
+
+## Pengujian Fitur Tambahan Minggu 2 - Ekspor CSV
+
+### Identitas Pengujian
+
+- Penguji: Airin
+- Divisi: Admin & Laporan
+- Tanggal pengujian: 5 Desember 2026
+- Fitur: Ekspor laporan dashboard ke CSV
+- Commit: feat(dasbor): ekspor laporan ke CSV
+
+### Tujuan Pengujian
+
+Memastikan fitur ekspor CSV dapat menghasilkan laporan
+penjualan berdasarkan tahun yang dipilih, menampilkan
+data yang konsisten dengan dashboard, serta menghasilkan
+file yang dapat dibuka menggunakan Microsoft Excel.
+
+### Hasil Pengujian
+
+| No | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| 1 | Klik tombol Ekspor CSV | File CSV berhasil diunduh | File berhasil diunduh | PASS |
+| 2 | Ekspor laporan tahun 2026 | Nama file sesuai tahun terpilih | laporan_tokokita_2026.csv | PASS |
+| 3 | Validasi jumlah pesanan 2026 | 8 pesanan | 8 pesanan | PASS |
+| 4 | Validasi pendapatan 2026 | Rp24.540.000 | Rp24.540.000 | PASS |
+| 5 | Validasi jumlah pelanggan | 6 pelanggan | 6 pelanggan | PASS |
+| 6 | Validasi produk tak laku | 1 produk | 1 produk, Tas Ransel | PASS |
+| 7 | Validasi lima produk terlaris | Data sesuai dashboard | Lima produk tampil sesuai dashboard | PASS |
+| 8 | Validasi pelanggan prioritas 2026 | Rina Marlina, Rp18.600.000 | Data sesuai | PASS |
+| 9 | Validasi pendapatan per kategori | Data sesuai dashboard | Elektronik, Fashion, dan Alat Tulis sesuai | PASS |
+| 10 | Validasi pendapatan bulanan 2026 | Data Januari-November tampil | Data bulanan tampil | PASS |
+| 11 | Validasi pelanggan belum pernah memesan | Dimas Ardian | Dimas Ardian tampil | PASS |
+| 12 | Ekspor laporan tahun 2025 | Nama file sesuai tahun terpilih | laporan_tokokita_2025.csv | PASS |
+| 13 | Validasi jumlah pesanan 2025 | 0 pesanan | 0 pesanan | PASS |
+| 14 | Validasi pendapatan 2025 | Rp0 | Rp0 | PASS |
+| 15 | Validasi pendapatan bulanan 2025 | Januari-Desember bernilai 0 | Seluruh bulan bernilai 0 | PASS |
+| 16 | Validasi pelanggan prioritas 2025 | Tidak ada pelanggan prioritas | Data pelanggan prioritas kosong | PASS |
+| 17 | Validasi laporan seluruh periode | Data tidak berubah saat tahun diganti | Data tetap konsisten | PASS |
+| 18 | Validasi format CSV | Data terbaca dalam kolom terpisah | Data terbaca dengan baik di Excel | PASS |
+| 19 | Validasi judul laporan | Tidak terdapat karakter asing | Judul laporan tampil dengan benar | PASS |
+
+### Bukti Pengujian Tahun 2026
+
+#### Ringkasan Dashboard dan Produk Terlaris
+
+![Ekspor CSV 2026 Bagian 1](screenshots/minggu2_ekspor_csv_2026_1.png)
+
+#### Produk Belum Dipesan dan Pendapatan
+
+![Ekspor CSV 2026 Bagian 2](screenshots/minggu2_ekspor_csv_2026_2.png)
+
+#### Pendapatan Bulanan dan Pelanggan Belum Memesan
+
+![Ekspor CSV 2026 Bagian 3](screenshots/minggu2_ekspor_csv_2026_3.png)
+
+### Bukti Pengujian Tahun 2025
+
+#### Ringkasan Dashboard dan Produk Terlaris
+
+![Ekspor CSV 2025 Bagian 1](screenshots/minggu2_ekspor_csv_2025_1.png)
+
+#### Produk Belum Dipesan dan Pendapatan
+
+![Ekspor CSV 2025 Bagian 2](screenshots/minggu2_ekspor_csv_2025_2.png)
+
+#### Pendapatan Bulanan dan Pelanggan Belum Memesan
+
+![Ekspor CSV 2025 Bagian 3](screenshots/minggu2_ekspor_csv_2025_3.png)
+
+### Perbaikan yang Dilakukan
+
+- Menambahkan fungsi ekspor CSV pada AdminController.
+- Menambahkan rute ekspor CSV pada public/index.php.
+- Menambahkan tombol Ekspor CSV pada dashboard admin.
+- Menyesuaikan nama file berdasarkan tahun terpilih.
+- Memperbaiki pemisah kolom pada file CSV.
+- Memperbaiki masalah karakter asing pada judul laporan.
+- Menambahkan mekanisme pencegahan CSV formula injection.
+- Membatasi akses ekspor CSV hanya untuk admin.
+
+### Kesimpulan
+
+Berdasarkan hasil pengujian tahun 2025 dan 2026, fitur
+ekspor CSV berhasil menghasilkan laporan sesuai tahun
+yang dipilih.
+
+Data ringkasan dashboard, produk terlaris, pelanggan
+prioritas, produk belum pernah dipesan, pendapatan per
+kategori, pendapatan bulanan, dan pelanggan belum pernah
+memesan berhasil ditampilkan dalam file CSV.
+
+File CSV dapat diunduh dan dibuka menggunakan Microsoft
+Excel dengan pemisahan kolom yang benar.
+
+Seluruh 19 skenario pengujian fungsional di atas
+dinyatakan PASS berdasarkan hasil pengujian yang tersedia.
+
+Pengujian khusus keamanan akses ekspor dan CSV formula
+injection belum didokumentasikan secara terpisah.
+
+Status fitur: Berhasil secara fungsional.
