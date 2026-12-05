@@ -135,3 +135,160 @@ Pengujian khusus keamanan akses ekspor dan CSV formula
 injection belum didokumentasikan secara terpisah.
 
 Status fitur: Berhasil secara fungsional.
+
+
+---
+
+## Pengujian Fitur Tambahan Minggu 2 - Filter Periode Pendapatan Bulanan
+
+### Identitas Pengujian
+
+- Penguji: Airin (Admin & Laporan)
+- Tanggal pengujian: 5 Desember 2026
+- Branch: `airin/admin-laporan`
+- Fitur: Filter periode pada pendapatan bulanan
+- Modul: Dashboard Admin (Soal 3h)
+- Metode: Black Box Testing
+
+### Tujuan Pengujian
+
+1. Memastikan admin dapat memilih tahun dan rentang bulan.
+2. Memastikan grafik pendapatan mengikuti periode terpilih.
+3. Memastikan total pendapatan periode dihitung dengan benar.
+4. Memastikan bulan tanpa transaksi tetap bernilai nol.
+5. Memastikan validasi periode berjalan pada frontend dan backend.
+6. Memastikan tombol Reset berfungsi.
+7. Memastikan ekspor CSV mengikuti periode terpilih.
+8. Memastikan penambahan fitur tidak mengganggu laporan lainnya.
+
+### File yang Dikembangkan
+
+- `app/models/LaporanModel.php`
+- `app/controllers/AdminController.php`
+- `app/views/admin/dashboard.php`
+
+### Implementasi Fitur
+
+- Menambahkan parameter bulan awal dan bulan akhir.
+- Menggunakan MONTH() BETWEEN pada query pendapatan bulanan.
+- Mempertahankan penggunaan prepared statement.
+- Mempertahankan ketentuan status pesanan pada Tabel 5.
+- Pesanan berstatus batal tidak dihitung dalam pendapatan bulanan.
+- Menampilkan bulan tanpa transaksi dengan nilai nol.
+- Menambahkan dropdown Dari Bulan dan Sampai Bulan.
+- Menambahkan tombol Terapkan dan Reset.
+- Menampilkan total pendapatan sesuai periode.
+- Mengintegrasikan filter periode dengan ekspor CSV.
+- Membatasi bulan tahun acuan sampai November 2026.
+
+### Hasil Pengujian
+
+| No | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| 1 | Tampilan default tahun 2026 | Januari-November, Rp24.540.000 | Sesuai | PASS |
+| 2 | Filter Januari-Juni 2026 | Enam bulan, Rp13.050.000 | Sesuai | PASS |
+| 3 | Filter September-November 2026 | Tiga bulan, Rp11.490.000 | Sesuai | PASS |
+| 4 | Filter Oktober-Oktober 2026 | Satu bulan, Rp7.600.000 | Sesuai | PASS |
+| 5 | Filter April-Mei 2026 | Dua bulan, Rp0 | Sesuai | PASS |
+| 6A | Validasi frontend | Bulan akhir sebelum bulan awal dinonaktifkan | Sesuai | PASS |
+| 6B | Validasi backend | Rentang Oktober-Maret dikoreksi menjadi Oktober-Oktober | Tampilan Oktober-Oktober, Rp7.600.000 | PASS* |
+| 7 | Tombol Reset | Kembali ke Januari-November 2026, Rp24.540.000 | Sesuai | PASS |
+| 8 | Filter tahun 2025 | Januari-Desember, Rp0 | Sesuai | PASS |
+| 9 | Ekspor CSV September-November | Tiga bulan, total Rp11.490.000 | Sesuai | PASS |
+| 10 | Pengujian regresi laporan lainnya | Data laporan lain tidak berubah | Sesuai | PASS |
+
+*Catatan pengujian 6B: hasil tampilan sesuai dengan koreksi
+rentang bulan yang diharapkan. Screenshot yang memperlihatkan
+parameter URL diperlukan untuk memperkuat bukti pengujian backend.
+
+### Detail Pendapatan Bulanan Tahun 2026
+
+| Bulan | Pendapatan (Rp) |
+|---|---:|
+| Januari | 7.650.000 |
+| Februari | 980.000 |
+| Maret | 3.350.000 |
+| April | 0 |
+| Mei | 0 |
+| Juni | 1.070.000 |
+| Juli | 0 |
+| Agustus | 0 |
+| September | 1.450.000 |
+| Oktober | 7.600.000 |
+| November | 2.440.000 |
+| **Total** | **24.540.000** |
+
+### Verifikasi Ekspor CSV
+
+Periode pengujian: September-November 2026.
+
+| Bulan | Pendapatan (Rp) |
+|---|---:|
+| September | 1.450.000 |
+| Oktober | 7.600.000 |
+| November | 2.440.000 |
+| **Total Pendapatan Periode** | **11.490.000** |
+
+File CSV berhasil diunduh dan dibuka menggunakan Microsoft Excel
+dengan pemisahan kolom yang benar.
+
+Ringkasan pendapatan tahunan pada CSV tetap sebesar Rp24.540.000.
+Filter periode hanya memengaruhi bagian pendapatan bulanan (3h).
+
+### Pengujian Regresi
+
+Pengujian dilakukan untuk memastikan penambahan filter periode
+tidak mengganggu fungsi laporan yang telah dikembangkan sebelumnya.
+
+| Komponen | Hasil Aktual | Status |
+|---|---|---|
+| Jumlah pesanan tahun 2026 | 8 pesanan | PASS |
+| Pendapatan tahunan tanpa batal | Rp24.540.000 | PASS |
+| Jumlah pelanggan | 6 pelanggan | PASS |
+| Produk tak laku (3e) | 1 produk - Tas Ransel | PASS |
+| Produk terlaris (3c) | 5 produk dengan urutan dan jumlah sesuai | PASS |
+| Pelanggan prioritas (3d) | Rina Marlina - Rp18.600.000 | PASS |
+| Pendapatan kategori Elektronik (3g) | Rp18.750.000 | PASS |
+| Pendapatan kategori Fashion (3g) | Rp1.775.000 | PASS |
+| Pendapatan kategori Alat Tulis (3g) | Rp125.000 | PASS |
+| Pendapatan periode (3h) | Rp11.490.000 | PASS |
+| Pelanggan belum memesan (3i) | Dimas Ardian | PASS |
+| Definisi status Tabel 5 | Tidak berubah | PASS |
+| Ringkasan tahunan pada CSV | Rp24.540.000 | PASS |
+
+### Bukti Pengujian
+
+Seluruh bukti screenshot disimpan pada folder `docs/screenshots/`.
+
+- [Validasi frontend](screenshots/minggu2_filter_periode_validasi_frontend.jpeg)
+- [Validasi backend](screenshots/minggu2_filter_periode_validasi_backend.png)
+- [Pengujian tombol Reset](screenshots/minggu2_filter_periode_reset_2026.png)
+- [Filter tahun 2025](screenshots/minggu2_filter_periode_tahun_2025.png)
+- [Ekspor CSV sesuai periode](screenshots/minggu2_filter_periode_ekspor_csv_2026.png)
+- [Pengujian regresi dashboard bagian atas](screenshots/minggu2_filter_periode_regresi_1.png)
+- [Pengujian regresi grafik dan definisi status](screenshots/minggu2_filter_periode_regresi_2.png)
+- [Pengujian regresi laporan lainnya](screenshots/minggu2_filter_periode_regresi_3.png)
+- [Verifikasi ringkasan tahunan CSV](screenshots/minggu2_filter_periode_ekspor_csv_ringkasan.png)
+
+### Kesimpulan
+
+Fitur filter periode pada pendapatan bulanan berhasil
+diimplementasikan secara fungsional.
+
+Admin dapat memilih tahun, bulan awal, dan bulan akhir.
+Grafik serta total pendapatan menyesuaikan periode terpilih.
+
+Bulan tanpa transaksi tetap ditampilkan dengan nilai nol.
+Tombol Reset dapat mengembalikan periode ke kondisi awal.
+
+Ekspor CSV berhasil mengikuti filter pendapatan bulanan
+tanpa mengubah ringkasan tahunan.
+
+Hasil pengujian regresi menunjukkan bahwa laporan lain
+pada dashboard tetap menampilkan data yang sesuai.
+
+Seluruh 10 kelompok skenario pengujian menunjukkan hasil
+yang sesuai, dengan catatan kelengkapan bukti pada pengujian 6B.
+
+Status fitur: Berhasil secara fungsional.
+ 
