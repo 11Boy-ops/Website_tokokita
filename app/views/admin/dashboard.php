@@ -19,6 +19,22 @@ $namaBulan = [
     11 => 'November',
     12 => 'Desember'
 ];
+
+// Fitur tambahan Minggu 2:
+// Grafik pendapatan per kategori (Soal 3g).
+// Data berasal dari LaporanModel::pendapatanKategori().
+// Hanya pesanan berstatus selesai, seluruh periode.
+
+$nilaiKategori = array_map(
+    static fn($r) => (float) $r['pendapatan'],
+    $kategori
+);
+
+$totalKategori = array_sum($nilaiKategori);
+
+$maksKategori = max(
+    array_merge([0], $nilaiKategori)
+);
 ?>
 
 <div class="head">
@@ -337,9 +353,122 @@ $namaBulan = [
 
         <?php endforeach; ?>
 
+        <?php if (!$kategori): ?>
+
+          <tr>
+            <td colspan="2" class="muted">
+              Belum ada pendapatan kategori.
+            </td>
+          </tr>
+
+        <?php endif; ?>
+
       </tbody>
 
     </table>
+
+    <!-- Fitur tambahan Minggu 2:
+         Grafik pendapatan per kategori -->
+
+    <div id="grafik-kategori"
+         role="group"
+         aria-labelledby="judul-grafik-kategori"
+         style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(148,163,184,.2);">
+
+      <h4 id="judul-grafik-kategori"
+          style="margin:0 0 8px;">
+        Grafik Pendapatan per Kategori
+      </h4>
+
+      <p class="muted"
+         style="font-size:13px; margin-bottom:20px;">
+        Seluruh periode | Status pesanan: selesai
+      </p>
+
+      <?php if (!$kategori || $totalKategori <= 0): ?>
+
+        <p class="muted">
+          Belum ada data pendapatan untuk ditampilkan.
+        </p>
+
+      <?php else: ?>
+
+        <?php foreach ($kategori as $r): ?>
+
+          <?php
+          $pendapatan = (float) $r['pendapatan'];
+
+          // Panjang batang dibandingkan kategori terbesar.
+          $lebarBatang = $maksKategori > 0
+              ? ($pendapatan / $maksKategori) * 100
+              : 0;
+
+          $lebarBatang = max(
+              0,
+              min(100, $lebarBatang)
+          );
+
+          // Persentase terhadap total seluruh kategori.
+          $persentase = $totalKategori > 0
+              ? ($pendapatan / $totalKategori) * 100
+              : 0;
+          ?>
+
+          <div style="margin-bottom:20px;">
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+
+              <strong>
+                <?= e($r['kategori']) ?>
+              </strong>
+
+              <strong>
+                <?= e(rupiah($pendapatan)) ?>
+              </strong>
+
+            </div>
+
+            <div style="width:100%; height:26px; background:rgba(148,163,184,.12); border-radius:6px; overflow:hidden;">
+
+              <div
+                aria-hidden="true"
+                style="width:<?= number_format($lebarBatang, 4, '.', '') ?>%; height:100%; background:#14b8a6; border-radius:6px;">
+
+              </div>
+
+            </div>
+
+            <small class="muted"
+                   style="display:block; margin-top:6px;">
+
+              <?= number_format(
+                  $persentase,
+                  2,
+                  ',',
+                  '.'
+              ) ?>% dari total pendapatan kategori
+
+            </small>
+
+          </div>
+
+        <?php endforeach; ?>
+
+      <?php endif; ?>
+
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:16px; border-top:1px solid rgba(148,163,184,.2);">
+
+        <strong>
+          Total Pendapatan Kategori
+        </strong>
+
+        <strong style="color:#14b8a6;">
+          <?= e(rupiah($totalKategori)) ?>
+        </strong>
+
+      </div>
+
+    </div>
 
   </div>
 

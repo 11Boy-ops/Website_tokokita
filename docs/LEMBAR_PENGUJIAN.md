@@ -292,3 +292,133 @@ yang sesuai, dengan catatan kelengkapan bukti pada pengujian 6B.
 
 Status fitur: Berhasil secara fungsional.
  
+
+---
+
+## Pengujian Fitur Tambahan Minggu 2 - Grafik Pendapatan per Kategori
+
+### Identitas Pengujian
+
+- Penguji: Airin (Admin & Laporan)
+- Tanggal pengujian: 5 Desember 2026
+- Branch: `airin/admin-laporan`
+- Fitur: Grafik pendapatan per kategori
+- Modul: Dashboard Admin (Soal 3g)
+- Metode: Black Box Testing dan Regression Testing
+
+### Tujuan Pengujian
+
+1. Memastikan grafik pendapatan per kategori dapat ditampilkan.
+2. Memastikan nominal pendapatan grafik sesuai dengan tabel laporan 3g.
+3. Memastikan persentase pendapatan setiap kategori dihitung dengan benar.
+4. Memastikan total pendapatan kategori sesuai dengan data transaksi.
+5. Memastikan grafik hanya menggunakan pesanan berstatus selesai.
+6. Memastikan filter tahun dan periode bulanan tidak mengubah cakupan laporan 3g.
+7. Memastikan penambahan grafik tidak mengganggu laporan dashboard lainnya.
+
+### Data Acuan Pengujian
+
+Grafik pendapatan per kategori menggunakan data seluruh periode dengan status pesanan selesai, sesuai ketentuan soal 3g dan Tabel 5.
+
+| No | Kategori | Pendapatan | Persentase |
+|---|---|---:|---:|
+| 1 | Elektronik | Rp18.750.000 | 90,80% |
+| 2 | Fashion | Rp1.775.000 | 8,60% |
+| 3 | Alat Tulis | Rp125.000 | 0,61% |
+| | Total | Rp20.650.000 | 100% |
+
+Catatan: Jumlah persentase yang ditampilkan adalah 100,01% karena pembulatan masing-masing kategori hingga dua angka desimal.
+
+### Skenario dan Hasil Pengujian
+
+| No | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| 1 | Membuka dashboard admin | Grafik pendapatan per kategori tampil | Grafik berhasil ditampilkan | PASS |
+| 2A | Memeriksa kategori Elektronik | Rp18.750.000 | Rp18.750.000 | PASS |
+| 2B | Memeriksa kategori Fashion | Rp1.775.000 | Rp1.775.000 | PASS |
+| 2C | Memeriksa kategori Alat Tulis | Rp125.000 | Rp125.000 | PASS |
+| 2D | Memeriksa total pendapatan kategori | Rp20.650.000 | Rp20.650.000 | PASS |
+| 3A | Memeriksa persentase Elektronik | 90,80% | 90,80% | PASS |
+| 3B | Memeriksa persentase Fashion | 8,60% | 8,60% | PASS |
+| 3C | Memeriksa persentase Alat Tulis | 0,61% | 0,61% | PASS |
+| 4 | Mengubah tahun dashboard menjadi 2025 | Grafik kategori tetap menggunakan seluruh periode | Data kategori tetap sama | PASS |
+| 5A | Mengubah periode menjadi September-November 2026 | Grafik bulanan berubah, grafik kategori tetap | Pendapatan bulanan Rp11.490.000 dan kategori Rp20.650.000 | PASS |
+| 5B | Menekan tombol Reset | Grafik bulanan kembali ke periode default | Januari-November 2026 dengan total Rp24.540.000 | PASS |
+| 6A | Membandingkan grafik kategori dengan hasil ekspor CSV | Nominal setiap kategori sama | Seluruh nominal kategori sesuai | PASS |
+| 6B | Melakukan pengujian regresi dashboard | Laporan lainnya tetap menampilkan data sesuai | Data laporan lainnya tetap sesuai | PASS |
+
+### Verifikasi Perhitungan Persentase
+
+Rumus persentase:
+
+Persentase = (Pendapatan kategori / Total pendapatan kategori) x 100%
+
+- Elektronik = (18.750.000 / 20.650.000) x 100% = 90,80%.
+- Fashion = (1.775.000 / 20.650.000) x 100% = 8,60%.
+- Alat Tulis = (125.000 / 20.650.000) x 100% = 0,61%.
+
+Grafik menggunakan panjang batang relatif terhadap kategori dengan pendapatan tertinggi, sedangkan persentase dihitung terhadap total pendapatan seluruh kategori.
+
+### Verifikasi Definisi Status Pesanan
+
+| Status Pesanan | Dihitung dalam Laporan 3g |
+|---|---|
+| diproses | Tidak |
+| dikirim | Tidak |
+| selesai | Ya |
+| batal | Tidak |
+
+Grafik menggunakan data laporan 3g yang sama dengan tabel pendapatan per kategori.
+
+Total pendapatan kategori sebesar Rp20.650.000 berbeda dengan pendapatan tahunan tanpa batal sebesar Rp24.540.000 karena perbedaan cakupan status pesanan.
+
+### Hasil Pengujian Regresi
+
+| Komponen | Hasil Aktual | Status |
+|---|---|---|
+| Jumlah pesanan | 8 pesanan | PASS |
+| Pendapatan tanpa batal | Rp24.540.000 | PASS |
+| Jumlah pelanggan | 6 pelanggan | PASS |
+| Produk tak laku (3e) | 1 produk, Tas Ransel | PASS |
+| Pendapatan bulanan (3h) | Rp24.540.000 | PASS |
+| Definisi status Tabel 5 | Tetap sesuai | PASS |
+| Lima produk terlaris (3c) | Nama, urutan, dan jumlah sesuai | PASS |
+| Pendapatan kategori (3g) | Rp20.650.000 | PASS |
+| Pelanggan prioritas (3d) | Rina Marlina, Rp18.600.000 | PASS |
+| Belum pernah memesan (3i) | Dimas Ardian | PASS |
+
+### Bukti Pengujian
+
+Seluruh bukti screenshot disimpan pada folder `docs/screenshots/`.
+
+- [Grafik kategori default 2026 - Bagian 1](screenshots/minggu2_grafik_kategori_default_1.png)
+- [Grafik kategori default 2026 - Bagian 2](screenshots/minggu2_grafik_kategori_default_2.png)
+- [Grafik kategori tahun 2025 - Bagian 1](screenshots/minggu2_grafik_kategori_2025_1.png)
+- [Grafik kategori tahun 2025 - Bagian 2](screenshots/minggu2_grafik_kategori_2025_2.png)
+- [Pengujian filter periode - Bagian 1](screenshots/minggu2_grafik_kategori_filter_1.png)
+- [Pengujian filter periode - Bagian 2](screenshots/minggu2_grafik_kategori_filter_2.png)
+- [Pengujian tombol Reset - Bagian 1](screenshots/minggu2_grafik_kategori_reset_1.png)
+- [Pengujian tombol Reset - Bagian 2](screenshots/minggu2_grafik_kategori_reset_2.png)
+- [Pengujian regresi dashboard - Bagian 1](screenshots/minggu2_grafik_kategori_regresi_1.png)
+- [Pengujian regresi dashboard - Bagian 2](screenshots/minggu2_grafik_kategori_regresi_2.png)
+- [Pengujian regresi dashboard - Bagian 3](screenshots/minggu2_grafik_kategori_regresi_3.png)
+- [Pengujian regresi dashboard - Bagian 4](screenshots/minggu2_grafik_kategori_regresi_4.png)
+- [Pengujian kesesuaian data ekspor CSV](screenshots/minggu2_grafik_kategori_regresi_csv.png)
+
+### Kesimpulan
+
+Fitur grafik pendapatan per kategori berhasil diimplementasikan dan menampilkan data sesuai dengan laporan soal 3g.
+
+Grafik menampilkan nama kategori, nominal pendapatan, batang visual, persentase kontribusi, dan total pendapatan kategori.
+
+Perubahan tahun dan filter periode pendapatan bulanan tidak mengubah cakupan data grafik kategori yang menggunakan seluruh periode dengan status pesanan selesai.
+
+Hasil perbandingan dengan tabel laporan dan ekspor CSV menunjukkan nominal pendapatan kategori yang sesuai.
+
+Pengujian regresi terhadap tampilan dan data dashboard tidak menunjukkan perubahan yang tidak semestinya pada laporan lainnya.
+
+Seluruh 13 skenario pengujian fungsional di atas menunjukkan hasil yang sesuai berdasarkan pengujian yang tersedia.
+
+Pengujian kondisi data kategori kosong dan pengujian seluruh fungsi tombol belum didokumentasikan secara terpisah.
+
+Status fitur: Berhasil secara fungsional.
