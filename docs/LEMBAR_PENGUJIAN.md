@@ -17,11 +17,11 @@ Kolom **Sesuai?** dan **Bukti** diisi saat pengujian (nomor gambar pada laporan)
 | 10 | 3j | Admin `admin/pesanan` – centang "Hanya > 3 jenis produk"; detail #1002 | Hanya #1002 Yoga Pratama, 4 jenis; total Rp980.000 | ☑ Ya ☐ Tidak | [Screenshot 3j](screenshots/3j_pesanan_%231002.png) |
 | 11 | 3b | Detail pesanan #1007 | Laptop memakai Rp7.300.000 (harga historis), bukan Rp7.500.000 | ☑ Ya ☐ Tidak | [Screenshot 3b](screenshots/3b_pesanan_%231007.png) |
 | 12 | 5.4 | Dasbor – kartu ringkasan | Jumlah Pesanan 8 · Pendapatan Rp24,54 jt · Pelanggan 6 · Produk tak laku 1 | ☑ Ya ☐ Tidak | [Screenshot 5.4](screenshots/5.4_kartu_ringkasan.png) |
-| 13 | 5.5 | Checkout (login `rina@mail.com`): Mouse ×2 + Tas Ransel ×1 | Pesanan #1009 `diproses`; stok Mouse −2, Tas −1; harga_satuan = harga kini | ☐ Ya ☐ Tidak | Gbr. |
-| 14 | 5.5 | Checkout dengan stok yang habis saat diproses | Pesan "stok tidak mencukupi"; **tidak ada** pesanan baru, stok tidak berubah (ROLLBACK) | ☐ Ya ☐ Tidak | Gbr. |
-| 15 | 5.5 | Ubah status #1009: diproses → selesai | Ditolak (tidak sesuai diagram) | ☐ Ya ☐ Tidak | Gbr. |
-| 16 | 5.5 | Ubah status #1009: diproses → batal | Berhasil; stok produk kembali; status final | ☐ Ya ☐ Tidak | Gbr. |
-| 17 | 5.5 | Ubah status pesanan `dikirim` → batal | Ditolak (batal hanya dari `diproses`) | ☐ Ya ☐ Tidak | Gbr. |
+| 13 | 5.5 | Checkout (login `rina@mail.com`): Mouse ×2 + Tas Ransel ×1 | Pesanan #1009 `diproses`; stok Mouse −2, Tas −1; harga_satuan = harga kini | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_pesanan_berhasil.png), [Screenshot 5.5](screenshots/5.5_pesanan_diproses.png), [Screenshot 5.5](screenshots/5.5_stok_berkurang.png)  |
+| 14 | 5.5 | Checkout dengan stok yang habis saat diproses | Pesan "stok tidak mencukupi"; **tidak ada** pesanan baru, stok tidak berubah (ROLLBACK) | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_stok_habis.png) |
+| 15 | 5.5 | Ubah status #1009: diproses → selesai | Ditolak (tidak sesuai diagram) | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_ubah_status_selesai.png) |
+| 16 | 5.5 | Ubah status #1009: diproses → batal | Berhasil; stok produk kembali; status final | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_status_batal.png), [Screenshot 5.5](screenshots/5.5_stok_kembali.png) |
+| 17 | 5.5 | Ubah status pesanan `dikirim` → batal | Ditolak (batal hanya dari `diproses`) | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_ubah_status_batal.png) |
 | 18 | 5.7 | Hapus produk Laptop 14 inci (pernah dipesan) | Pesan ramah; produk tidak terhapus; tersedia "Nonaktifkan" | ☑ Ya ☐ Tidak | Pengujian manual |
 | 19 | 5.7 | Nonaktifkan produk | Produk hilang dari etalase, tetap ada di admin | ☑ Ya ☐ Tidak | Pengujian manual |
 | 20 | 2.6 | Hapus pelanggan yang punya pesanan | Pesan ramah, data tetap | ☑ Ya ☐ Tidak | Pengujian manual |
