@@ -113,9 +113,13 @@ Kunci `FOR UPDATE` pada baris pesanan juga mencegah dua admin membatalkan pesana
 - Keranjang dikosongkan **hanya setelah** checkout berhasil.
 
 ## 8. Keterbatasan
-- Nomor pesanan memakai `MAX + 1` karena struktur tabel inti tidak boleh diubah. Pada beban yang sangat tinggi, dua transaksi dapat saling menunggu. Bila struktur boleh diubah, kolom `id_pesanan` sebaiknya dibuat `AUTO_INCREMENT`.
-- Tidak ada percobaan ulang otomatis bila transaksi gagal karena saling menunggu. Pengguna melihat pesan umum dan mengulang checkout.
-- Status `selesai` dan `batal` bersifat final. Koreksi hanya dapat dilakukan langsung pada basis data.
+- **Serialisasi checkout akibat `MAX(id_pesanan) ... FOR UPDATE`:** Karena kolom `id_pesanan` bukan `AUTO_INCREMENT` (struktur tabel inti tidak boleh diubah), kode mengunci nilai maksimum di awal transaksi hingga `COMMIT` selesai. Akibatnya, seluruh checkout berjalan secara antre (serial) satu per satu meskipun pembeli membeli produk yang berbeda. Pada beban tinggi, transaksi yang datang bersamaan harus saling menunggu atau gagal karena batas waktu tunggu kunci (*lock wait timeout*).
+- **Risiko *deadlock* pada penguncian bersamaan:**
+  - Pada langkah `MAX(id_pesanan) ... FOR UPDATE` yang diikuti `INSERT`, dua transaksi bersamaan dapat saling menahan kunci celah indeks (*gap lock*) di ujung tabel `pesanan` sehingga InnoDB membatalkan salah satunya dengan galat *deadlock*.
+  - Pada perulangan item keranjang, baris `produk` dikunci sesuai urutan item di keranjang. Jika dua pembeli memesan pasangan produk yang sama dengan urutan terbalik secara bersamaan, dapat terjadi *deadlock* antar-transaksi.
+  - *Rekomendasi perbaikan:* Jika skema tabel boleh diubah, jadikan `id_pesanan` sebagai `AUTO_INCREMENT` (kunci auto-increment InnoDB hanya ditahan sesaat ketika `INSERT`, bukan sampai `COMMIT`) serta urutkan item keranjang berdasarkan `id_produk` sebelum menjalankan `SELECT ... FOR UPDATE`.
+- **Tidak ada percobaan ulang otomatis (*auto-retry*):** Ketika transaksi dibatalkan oleh basis data akibat *deadlock* atau *lock wait timeout*, sistem langsung melakukan `ROLLBACK` dan menampilkan pesan umum sehingga pengguna harus menekan tombol checkout ulang secara manual.
+- **Status akhir bersifat final:** Status `selesai` dan `batal` tidak memiliki transisi lanjutan pada aplikasi, sehingga koreksi kesalahan input status hanya dapat dilakukan langsung melalui basis data.
 
 ## 9. Bukti pengujian
 Lihat skenario 13 sampai 17 pada `LEMBAR_PENGUJIAN.md`.
