@@ -46,7 +46,7 @@ Sebelum transaksi dimulai, fungsi memeriksa keranjang. Bila kosong, langsung dil
 Langkah 4 sampai 8 berulang untuk setiap produk di keranjang. `COMMIT` hanya dijalankan **sekali**, setelah semua item selesai.
 
 ## 3. Bila checkout gagal (rollback)
-Contoh pada skenario 14: keranjang berisi **Buku Catatan A5 ×3** (stok cukup) dan **Kaos Polos ×1** (stok diatur 0 sebelum checkout).
+Contoh pada skenario 14: keranjang berisi **Buku Catatan A5 ×3** (stok cukup) dan **Kaos Polos ×2** (stok diatur 0 sebelum checkout).
 
 1. Buku Catatan A5 diproses lebih dulu: lolos pemeriksaan, detailnya dimasukkan, dan stoknya dikurangi 3. Semua ini masih di dalam transaksi yang **belum** di-`COMMIT`.
 2. Kaos Polos diperiksa: stok 0 lebih kecil dari 1, sehingga `GalatBisnis` dilempar.
