@@ -69,7 +69,7 @@ Ada dua lapis perlindungan:
 1. `SELECT ... FOR UPDATE` pada langkah 4 mengunci baris sebelum stok diperiksa.
 2. `UPDATE ... AND stok >= ?` pada langkah 8 hanya mengurangi stok bila masih cukup. Bila jumlah baris terpengaruh bukan 1, `GalatBisnis` dilempar dan transaksi dibatalkan. Ini pengaman terakhir bila lapis pertama terlewat.
 
-`SELECT MAX(id_pesanan) ... FOR UPDATE` pada langkah 2 bekerja serupa: dua checkout bersamaan diurutkan sehingga tidak mengambil nomor pesanan yang sama.
+`SELECT MAX(id_pesanan) ... FOR UPDATE` pada langkah 2 bertujuan agar nomor pesanan tidak ganda: transaksi kedua menunggu sampai transaksi pertama selesai. Namun penguncian ini dapat menyebabkan deadlock yang membatalkan salah satu transaksi (lihat bagian 8), sehingga pengguna harus mengulang checkout.
 
 ## 5. Mengapa `harga_satuan` diambil saat checkout
 Harga dibaca dari tabel `produk` di dalam transaksi (langkah 4) lalu disimpan ke `detail_pesanan.harga_satuan` (langkah 7). Sesudahnya, perubahan `produk.harga` tidak memengaruhi pesanan yang sudah ada. Contohnya pesanan #1007 tetap memakai Rp7.300.000 untuk Laptop, padahal harga katalog sekarang Rp7.500.000. Karena itu seluruh laporan nilai dan pendapatan memakai `harga_satuan`, bukan `produk.harga`.
