@@ -21,7 +21,7 @@ Kolom **Sesuai?** dan **Bukti** diisi saat pengujian (nomor gambar pada laporan)
 | 14 | 5.5 | Checkout dengan stok yang habis saat diproses | Pesan "stok tidak mencukupi"; **tidak ada** pesanan baru, stok tidak berubah (ROLLBACK) | ☑ Ya ☐ Tidak | [Sebelum](screenshots/A-uji14-1-sebelum.png), [Galat](screenshots/A-uji14-2-galat.png), [Sesudah](screenshots/A-uji14-3-sesudah.png) |
 | 15 | 5.5 | Ubah status #1009: diproses → selesai | Ditolak (tidak sesuai diagram) | ☑ Ya ☐ Tidak | [Dropdown #1009](screenshots/A-uji15-dropdown-1009.png), [Ditolak](screenshots/A-uji15-ditolak.png) |
 | 16 | 5.5 | Ubah status #1009: diproses → batal | Berhasil; stok produk kembali; status final | ☑ Ya ☐ Tidak | [Pembatalan](screenshots/A-uji16-1-batal.png), [Stok kembali](screenshots/A-uji16-2-stok-kembali.png) |
-| 17 | 5.5 | Ubah status pesanan `dikirim` → batal | Ditolak (batal hanya dari `diproses`) | ☑ Ya ☐ Tidak | [Dropdown #1006](screenshots/A-uji17-dropdown-1006.png) |
+| 17 | 5.5 | Ubah status pesanan `dikirim` → batal | Ditolak (batal hanya dari `diproses`) | ☑ Ya ☐ Tidak | [Dropdown #1006](screenshots/A-uji17-dropdown-1006.png), [Bukti Uji Skenario 17 - Batal Pesanan](screenshots/A-uji17-batal-1006.png) |
 | 10 | 3j | Admin `admin/pesanan` – centang "Hanya > 3 jenis produk"; detail #1002 | Hanya #1002 Yoga Pratama, 4 jenis; total Rp980.000 | ☑ Ya ☐ Tidak | [Screenshot 3j](screenshots/3j_pesanan_%231002.png) |
 | 11 | 3b | Detail pesanan #1007 | Laptop memakai Rp7.300.000 (harga historis), bukan Rp7.500.000 | ☑ Ya ☐ Tidak | [Screenshot 3b](screenshots/3b_pesanan_%231007.png) |
 | 12 | 5.4 | Dasbor – kartu ringkasan | Jumlah Pesanan 8 · Pendapatan Rp24,54 jt · Pelanggan 6 · Produk tak laku 1 | ☑ Ya ☐ Tidak | [Screenshot 5.4](screenshots/5.4_kartu_ringkasan.png) |
