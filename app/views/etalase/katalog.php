@@ -1,4 +1,4 @@
-<?php $qs = http_build_query(array_filter($f, fn($v) => $v !== '')); ?>
+<?php $qs = http_build_query(array_filter($f + ['hal' => $pg['hal']], fn($v) => $v !== '' && $v !== 1)); ?>
 <div class="cols">
   <aside class="panel filter">
     <h3>Filter <?= tag('3a') ?></h3>
@@ -27,7 +27,7 @@
   </aside>
 
   <section class="grow">
-    <p class="muted"><?= count($produk) ?> produk ditemukan</p>
+    <p class="muted"><?= (int) $pg['total'] ?> produk ditemukan</p>
     <?php if (!$produk): ?><div class="panel">Tidak ada produk yang cocok dengan filter.</div><?php endif; ?>
     <div class="grid">
       <?php foreach ($produk as $p): ?>
@@ -46,6 +46,7 @@
         </article>
       <?php endforeach; ?>
     </div>
+    <?= tampil_paginasi($pg) ?>
   </section>
 
   <aside class="panel cartbox">

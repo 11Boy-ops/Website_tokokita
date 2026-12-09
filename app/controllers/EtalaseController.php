@@ -3,6 +3,7 @@
 final class EtalaseController
 {
     private const FILTER = ['kategori', 'min', 'max', 'q', 'urut'];
+    private const PER_HALAMAN_KATALOG = 12;   // kelipatan 3/4 kolom agar kisi rapi
 
     private static function filter(array $src): array
     {
@@ -18,9 +19,11 @@ final class EtalaseController
     public static function katalog(): void
     {
         $f = self::filter($_GET);
+        $pg = paginasi(ProdukModel::katalog($f), self::PER_HALAMAN_KATALOG);
         render('etalase/katalog', [
             'f'        => $f,
-            'produk'   => ProdukModel::katalog($f),
+            'pg'       => $pg,
+            'produk'   => $pg['baris'],
             'kategori' => ProdukModel::kategori(),
             'cart'     => Keranjang::detail(),
         ]);
@@ -30,6 +33,7 @@ final class EtalaseController
     {
         parse_str((string) ($_POST['kembali'] ?? ''), $kembali);
         $balik = array_intersect_key(self::filter($kembali), array_flip(self::FILTER));
+        if ((int) ($kembali['hal'] ?? 1) > 1) { $balik['hal'] = (int) $kembali['hal']; }
 
         $id  = (string) ($_POST['id_produk'] ?? '');
         $qty = max(1, (int) ($_POST['jumlah'] ?? 1));
@@ -56,9 +60,15 @@ final class EtalaseController
         $id  = (string) ($_POST['id_produk'] ?? '');
         $qty = (int) ($_POST['jumlah'] ?? 0);
         $p   = ProdukModel::find($id);
-        if ($p !== null && $qty > $p['stok']) {
+        if ($p === null) {
+            // ID tidak dikenal (mis. request dimanipulasi): jangan simpan, dan bersihkan bila sudah terlanjur ada.
+            Keranjang::set($id, 0);
+            flash('galat', 'Produk tidak ditemukan.');
+            redirect('keranjang');
+        }
+        if ($qty > $p['stok']) {
             flash('galat', "Stok {$p['nama_produk']} hanya {$p['stok']}.");
-            $qty = $p['stok'];
+            $qty = (int) $p['stok'];
         }
         Keranjang::set($id, $qty);
         redirect('keranjang');
@@ -100,6 +110,7 @@ final class EtalaseController
     public static function pesananSaya(): void
     {
         butuh_login('pelanggan');
-        render('etalase/pesanan_saya', ['pesanan' => PesananModel::milikPelanggan(pengguna()['id_pelanggan'])]);
+        $q = trim((string) ($_GET['q'] ?? ''));
+        render('etalase/pesanan_saya', ['q' => $q, 'p' => paginasi(PesananModel::milikPelanggan(pengguna()['id_pelanggan'], $q))]);
     }
 }
