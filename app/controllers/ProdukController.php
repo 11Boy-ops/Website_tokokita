@@ -2,6 +2,10 @@
 /** Admin: CRUD produk, penanda "belum pernah dipesan" (3e), nonaktifkan produk. */
 final class ProdukController
 {
+    // Batas mengikuti tipe kolom: produk.harga DECIMAL(12,2), produk.stok INT.
+    private const HARGA_MAKS = 9999999999.99;
+    private const STOK_MAKS  = 2147483647;
+
     public static function index(): void
     {
         butuh_login('admin');
@@ -26,13 +30,15 @@ final class ProdukController
         $err = [];
         if ($d['nama_produk'] === '' || mb_strlen($d['nama_produk']) > 50) { $err[] = 'Nama produk wajib diisi (maks. 50 karakter).'; }
         if ($d['kategori'] === '' || mb_strlen($d['kategori']) > 30)       { $err[] = 'Kategori wajib diisi (maks. 30 karakter).'; }
-        if (!is_numeric($d['harga']) || (float) $d['harga'] <= 0)          { $err[] = 'Harga harus berupa angka lebih dari 0.'; }
+        if (!is_numeric($d['harga']) || !is_finite((float) $d['harga']) || (float) $d['harga'] <= 0) { $err[] = 'Harga harus berupa angka lebih dari 0.'; }
+        elseif ((float) $d['harga'] > self::HARGA_MAKS)                    { $err[] = 'Harga terlalu besar (maksimal ' . rupiah(self::HARGA_MAKS) . ').'; }
         if (filter_var($d['stok'], FILTER_VALIDATE_INT) === false || (int) $d['stok'] < 0) { $err[] = 'Stok harus bilangan bulat ≥ 0.'; }
+        elseif ((int) $d['stok'] > self::STOK_MAKS)                        { $err[] = 'Stok terlalu besar (maksimal ' . number_format(self::STOK_MAKS, 0, ',', '.') . ').'; }
         if ($err) {
             foreach ($err as $m) { flash('galat', $m); }
             redirect($id === null ? 'admin/produk/form' : 'admin/produk/form/' . $id);
         }
-        ProdukModel::simpan($id, ['nama_produk' => $d['nama_produk'], 'kategori' => $d['kategori'], 'harga' => $d['harga'], 'stok' => (int) $d['stok']]);
+        ProdukModel::simpan($id, ['nama_produk' => $d['nama_produk'], 'kategori' => $d['kategori'], 'harga' => number_format((float) $d['harga'], 2, '.', ''), 'stok' => (int) $d['stok']]);
         flash('sukses', 'Data produk disimpan.');
         redirect('admin/produk');
     }

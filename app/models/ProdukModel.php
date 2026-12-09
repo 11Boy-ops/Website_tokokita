@@ -1,4 +1,3 @@
-
 <?php
 /** Seluruh query yang berkaitan dengan tabel produk. */
 final class ProdukModel

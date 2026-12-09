@@ -69,18 +69,19 @@ final class PesananModel
         ) ?? ['total_nilai' => 0, 'jumlah_jenis' => 0];
     }
 
-    /** Riwayat pesanan milik satu pelanggan (halaman "Pesanan Saya"). */
-    public static function milikPelanggan(string $idPelanggan): array
+    /** Riwayat pesanan milik satu pelanggan (halaman "Pesanan Saya"), dengan pencarian no. pesanan / status. */
+    public static function milikPelanggan(string $idPelanggan, string $q = ''): array
     {
+        $like = '%' . $q . '%';
         return Database::all(
             'SELECT ps.id_pesanan, ps.tgl_pesan, ps.status,
                     SUM(d.jumlah * d.harga_satuan) AS total_nilai, COUNT(d.id_produk) AS jumlah_jenis
              FROM pesanan ps
              INNER JOIN detail_pesanan d ON ps.id_pesanan = d.id_pesanan
-             WHERE ps.id_pelanggan = ?
+             WHERE ps.id_pelanggan = :id AND (CAST(ps.id_pesanan AS CHAR) LIKE :q1 OR ps.status LIKE :q2)
              GROUP BY ps.id_pesanan, ps.tgl_pesan, ps.status
              ORDER BY ps.id_pesanan DESC',
-            [$idPelanggan]
+            ['id' => $idPelanggan, 'q1' => $like, 'q2' => $like]
         );
     }
 
