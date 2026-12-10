@@ -10,9 +10,9 @@ Kelompok 8 · 3 anggota · durasi 2 minggu · basis: aturan **bab 2** dokumen pe
 ## 1. Pembagian peran (usulan — boleh ditukar sesuai kemampuan)
 | Peran | Anggota | Modul yang dimiliki | Soal | Yang harus bisa dijelaskan saat demo |
 |---|---|---|---|---|
-| **A. Koordinator & Backend Inti** | _[nama]_ | `database/`, `config/`, `core/Database.php`, `PesananModel`, `PesananController`, keamanan (CSRF, prepared statement, hash), repositori Git | 3b, 3j | Transaksi checkout (`START TRANSACTION…COMMIT/ROLLBACK`), alur status & pengembalian stok, `UPDATE…JOIN`, mengapa memakai `harga_satuan` |
-| **B. Admin & Laporan** | _[nama]_ | `LaporanModel`, `PelangganModel`, `ProdukModel` (sisi admin), `AdminController`, `PelangganController`, `ProdukController`, view `admin/*`, grafik | 3c, 3d, 3e, 3f, 3g, 3h, 3i | `GROUP BY/HAVING`, `LEFT JOIN + IS NULL`, `MONTH()/YEAR()`, filter status per laporan (Tabel 5), CRUD & pesan galat FK |
-| **C. Etalase, UI & Dokumentasi** | _[nama]_ | `EtalaseController`, `AuthController`, `UserModel`, view `etalase/*` & `auth/*`, `public/css|js`, `docs/`, laporan, video | 3a | `BETWEEN`, keranjang berbasis sesi, login/daftar (bcrypt), responsivitas, lembar pengujian & laporan |
+| **A. Koordinator & Backend Inti** | _Wahyu_ | `database/`, `config/`, `core/Database.php`, `PesananModel`, `PesananController`, keamanan (CSRF, prepared statement, hash), repositori Git | 3b, 3j | Transaksi checkout (`START TRANSACTION…COMMIT/ROLLBACK`), alur status & pengembalian stok, `UPDATE…JOIN`, mengapa memakai `harga_satuan` |
+| **B. Admin & Laporan** | _Airin_ | `LaporanModel`, `PelangganModel`, `ProdukModel` (sisi admin), `AdminController`, `PelangganController`, `ProdukController`, view `admin/*`, grafik | 3c, 3d, 3e, 3f, 3g, 3h, 3i | `GROUP BY/HAVING`, `LEFT JOIN + IS NULL`, `MONTH()/YEAR()`, filter status per laporan (Tabel 5), CRUD & pesan galat FK |
+| **C. Etalase, UI & Dokumentasi** | _Nyssa_ | `EtalaseController`, `AuthController`, `UserModel`, view `etalase/*` & `auth/*`, `public/css|js`, `docs/`, laporan, video | 3a | `BETWEEN`, keranjang berbasis sesi, login/daftar (bcrypt), responsivitas, lembar pengujian & laporan |
 
 ## 2. Jadwal 14 hari
 | Hari | Semua anggota | Fokus peran |
