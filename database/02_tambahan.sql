@@ -31,6 +31,14 @@ CREATE TABLE log_status_pesanan (
     FOREIGN KEY (id_user)    REFERENCES users(id_user)
 ) ENGINE=InnoDB;
 
+CREATE TABLE percobaan_login (
+    id    INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(50) NOT NULL,
+    ip    VARCHAR(45) NOT NULL,
+    waktu TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_email_waktu (email, waktu)
+) ENGINE=InnoDB;
+
 -- Akun DEMO (ganti sebelum dipakai sungguhan):
 --   admin@tokokita.test  / admin123
 --   <email pelanggan>    / pelanggan123   (mis. rina@mail.com)

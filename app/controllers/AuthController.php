@@ -7,11 +7,18 @@ final class AuthController
         if (pengguna()) { redirect(pengguna()['role'] === 'admin' ? 'admin' : 'katalog'); }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+            $email = mb_substr($email, 0, 50);   // sesuai panjang kolom users.email
+            if (LoginThrottle::terkunci($email)) {
+                flash('galat', 'Terlalu banyak percobaan masuk. Coba lagi dalam ' . LoginThrottle::MENIT . ' menit.');
+                redirect('masuk');
+            }
             $u = UserModel::byEmail($email);
             if ($u === null || !password_verify((string) ($_POST['password'] ?? ''), $u['password_hash'])) {
+                LoginThrottle::catat($email);
                 flash('galat', 'Email atau password salah.');
                 redirect('masuk');
             }
+            LoginThrottle::bersihkan($email);
             session_regenerate_id(true);
             $_SESSION['user'] = ['id_user' => $u['id_user'], 'email' => $u['email'], 'role' => $u['role'],
                                  'id_pelanggan' => $u['id_pelanggan'], 'nama' => $u['nama'] ?? 'Admin'];
