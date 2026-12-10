@@ -43,8 +43,7 @@ def check(nama, cond, info=''):
     else: fail += 1; print('  FAIL', nama, info)
 
 def teks(body): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', body)))
-def sql(q): return subprocess.run(['mysql', '-N', 'db_tokodaring', '-e', q], capture_output=True, text=True).stdout.strip()
-
+def sql(q): return subprocess.run(['mysql', '-u', 'root', '-N', 'db_tokodaring', '-e', q], capture_output=True, text=True).stdout.strip()
 print('== A. Etalase publik (3a)')
 c = Client()
 s, b, _ = c.get('katalog'); check('katalog 200', s == 200)
