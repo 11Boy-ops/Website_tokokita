@@ -2,8 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../config/config.php';
-foreach (['Database', 'helpers', 'Keranjang'] as $f) { require APP_PATH . "/core/$f.php"; }
-foreach (['Produk', 'Pelanggan', 'Pesanan', 'User', 'Laporan'] as $m) { require APP_PATH . "/models/{$m}Model.php"; }
+foreach (['Database', 'helpers', 'Keranjang', 'LoginThrottle'] as $f) { require APP_PATH . "/core/$f.php"; }foreach (['Produk', 'Pelanggan', 'Pesanan', 'User', 'Laporan'] as $m) { require APP_PATH . "/models/{$m}Model.php"; }
 foreach (['Etalase', 'Auth', 'Admin', 'Pesanan', 'Pelanggan', 'Produk'] as $c) { require APP_PATH . "/controllers/{$c}Controller.php"; }
 
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
@@ -26,6 +25,10 @@ $rute = [
     ['POST', 'daftar',                  'Auth',    'daftar'],
     ['POST', 'keluar',                  'Auth',    'keluar'],
     ['GET',  'admin',                   'Admin',   'dashboard'],
+
+    // Fitur tambahan Minggu 2: Ekspor laporan CSV
+    ['GET',  'admin/ekspor-csv',        'Admin',   'eksporCsv'],
+
     ['GET',  'admin/pesanan',           'Pesanan', 'index'],
     ['GET',  'admin/pesanan/(\d+)',     'Pesanan', 'detail'],
     ['POST', 'admin/pesanan/(\d+)/status', 'Pesanan', 'ubahStatus'],
@@ -36,7 +39,7 @@ $rute = [
     ['POST', 'admin/pelanggan/hapus',   'Pelanggan', 'hapus'],
     ['GET',  'admin/produk',            'Produk',  'index'],
     ['GET',  'admin/produk/form',       'Produk',  'form'],
-    ['GET',  'admin/produk/form/(P\d+)', 'Produk', 'form'],
+    ['GET',  'admin/produk/form/(P\d+)', 'Produk',  'form'],
     ['POST', 'admin/produk/simpan',     'Produk',  'simpan'],
     ['POST', 'admin/produk/hapus',      'Produk',  'hapus'],
     ['POST', 'admin/produk/toggle',     'Produk',  'toggle'],

@@ -20,6 +20,25 @@ CREATE TABLE produk_nonaktif (
     FOREIGN KEY (id_produk) REFERENCES produk(id_produk) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+CREATE TABLE log_status_pesanan (
+    id_log      INT AUTO_INCREMENT PRIMARY KEY,
+    id_pesanan  INT NOT NULL,
+    status_lama ENUM('diproses','dikirim','selesai','batal') NOT NULL,
+    status_baru ENUM('diproses','dikirim','selesai','batal') NOT NULL,
+    id_user     INT NULL,
+    diubah_pada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_pesanan) REFERENCES pesanan(id_pesanan),
+    FOREIGN KEY (id_user)    REFERENCES users(id_user)
+) ENGINE=InnoDB;
+
+CREATE TABLE percobaan_login (
+    id    INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(50) NOT NULL,
+    ip    VARCHAR(45) NOT NULL,
+    waktu TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_email_waktu (email, waktu)
+) ENGINE=InnoDB;
+
 -- Akun DEMO (ganti sebelum dipakai sungguhan):
 --   admin@tokokita.test  / admin123
 --   <email pelanggan>    / pelanggan123   (mis. rina@mail.com)
