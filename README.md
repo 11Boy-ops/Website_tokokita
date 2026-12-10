@@ -56,6 +56,8 @@ Halaman lain: `keranjang`, `checkout`, `pesanan-saya`, `masuk`, `daftar`, `admin
 - **Produk yang pernah dipesan tidak dapat dihapus** (pesan ramah); tersedia opsi **Nonaktifkan** (tabel `produk_nonaktif`, struktur `produk` tidak diubah).
 - **Login pelanggan** dengan email + password (hash bcrypt); admin memakai halaman masuk yang sama.
 - Definisi status per laporan (Tabel 5) ditampilkan di bawah grafik dasbor.
+- **Riwayat status**: setiap perubahan status pesanan dicatat di tabel `log_status_pesanan` (waktu, status lama dan baru, pengubah) dan ditampilkan pada halaman detail pesanan.
+- **Pembatasan login**: 5 percobaan gagal dalam 15 menit mengunci login untuk email tersebut (tabel `percobaan_login`).
 
 ## Keamanan
 Prepared statement native (PDO, `EMULATE_PREPARES=false`) di semua query • `password_hash`/`password_verify` • token CSRF pada semua POST •
