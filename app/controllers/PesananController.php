@@ -17,7 +17,7 @@ final class PesananController
         $h = PesananModel::header($id);
         if ($h === null) { http_response_code(404); flash('galat', 'Pesanan tidak ditemukan.'); redirect('admin/pesanan'); }
         render('admin/pesanan_detail', [
-            'h' => $h, 'rincian' => PesananModel::rincian($id), 'ringkas' => PesananModel::ringkas($id),
+            'h' => $h, 'rincian' => PesananModel::rincian($id), 'ringkas' => PesananModel::ringkas($id), 'riwayat' => PesananModel::riwayatStatus($id),
         ], 'admin');
     }
 
@@ -25,7 +25,7 @@ final class PesananController
     {
         butuh_login('admin');
         try {
-            PesananModel::ubahStatus($id, (string) ($_POST['status'] ?? ''));
+            PesananModel::ubahStatus($id, (string) ($_POST['status'] ?? ''), pengguna()['id_user'] ?? null);
             flash('sukses', "Status pesanan #$id diperbarui.");
         } catch (GalatBisnis $ex) {
             flash('galat', $ex->getMessage());

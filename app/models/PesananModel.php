@@ -128,8 +128,20 @@ final class PesananModel
         }
     }
 
+    public static function riwayatStatus(int $id): array
+    {
+        return Database::all(
+            'SELECT l.diubah_pada, l.status_lama, l.status_baru, u.email
+            FROM log_status_pesanan l
+            LEFT JOIN users u ON l.id_user = u.id_user
+            WHERE l.id_pesanan = ?
+            ORDER BY l.id_log DESC',
+            [$id]
+        );
+    }
+
     /** Ubah status mengikuti diagram status. Pembatalan mengembalikan stok (UPDATE ... JOIN). */
-    public static function ubahStatus(int $id, string $baru): void
+    public static function ubahStatus(int $id, string $baru, ?int $idUser = null): void
     {
         $pdo = Database::pdo();
         try {
@@ -149,6 +161,10 @@ final class PesananModel
                 );
             }
             Database::run('UPDATE pesanan SET status = ? WHERE id_pesanan = ?', [$baru, $id]);
+            Database::run(
+            'INSERT INTO log_status_pesanan (id_pesanan, status_lama, status_baru, id_user) VALUES (?, ?, ?, ?)',
+            [$id, $row['status'], $baru, $idUser]
+            );
             $pdo->commit();
         } catch (Throwable $ex) {
             if ($pdo->inTransaction()) { $pdo->rollBack(); }
