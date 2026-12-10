@@ -2,8 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../config/config.php';
-foreach (['Database', 'helpers', 'Keranjang'] as $f) { require APP_PATH . "/core/$f.php"; }
-foreach (['Produk', 'Pelanggan', 'Pesanan', 'User', 'Laporan'] as $m) { require APP_PATH . "/models/{$m}Model.php"; }
+foreach (['Database', 'helpers', 'Keranjang', 'LoginThrottle'] as $f) { require APP_PATH . "/core/$f.php"; }foreach (['Produk', 'Pelanggan', 'Pesanan', 'User', 'Laporan'] as $m) { require APP_PATH . "/models/{$m}Model.php"; }
 foreach (['Etalase', 'Auth', 'Admin', 'Pesanan', 'Pelanggan', 'Produk'] as $c) { require APP_PATH . "/controllers/{$c}Controller.php"; }
 
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
