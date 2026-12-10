@@ -22,13 +22,15 @@ Kolom **Sesuai?** dan **Bukti** diisi saat pengujian (nomor gambar pada laporan)
 | 15 | 5.5 | Ubah status #1009: diproses → selesai | Ditolak (tidak sesuai diagram) | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_ubah_status_selesai.png), [Dropdown #1009](screenshots/A-uji15-dropdown-1009.png), [Ditolak](screenshots/A-uji15-ditolak.png) |
 | 16 | 5.5 | Ubah status #1009: diproses → batal | Berhasil; stok produk kembali; status final | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_status_batal.png), [Screenshot 5.5](screenshots/5.5_stok_kembali.png), [Pembatalan](screenshots/A-uji16-1-batal.png), [Stok kembali](screenshots/A-uji16-2-stok-kembali.png) |
 | 17 | 5.5 | Ubah status pesanan `dikirim` → batal | Ditolak (batal hanya dari `diproses`) | ☑ Ya ☐ Tidak | [Screenshot 5.5](screenshots/5.5_ubah_status_batal.png), [Dropdown #1006](screenshots/A-uji17-dropdown-1006.png) |
-| 18 | 5.7 | Hapus produk Laptop 14 inci (pernah dipesan) | Pesan ramah; produk tidak terhapus; tersedia "Nonaktifkan" | ☑ Ya ☐ Tidak | Pengujian manual |
-| 19 | 5.7 | Nonaktifkan produk | Produk hilang dari etalase, tetap ada di admin | ☑ Ya ☐ Tidak | Pengujian manual |
-| 20 | 2.6 | Hapus pelanggan yang punya pesanan | Pesan ramah, data tetap | ☑ Ya ☐ Tidak | Pengujian manual |
+| 18 | 5.7 | Hapus produk Laptop 14 inci (pernah dipesan) | Pesan ramah; produk tidak terhapus; tersedia "Nonaktifkan" | ☑ Ya ☐ Tidak |  [Screenshot 5.7](screenshots/uji18_hapus_produk.jpeg) |
+| 19 | 5.7 | Nonaktifkan produk | Produk hilang dari etalase, tetap ada di admin | ☑ Ya ☐ Tidak | [Screenshot 5.7](screenshots/uji19_bukti_nonaktif.jpeg), [Screenshot 5.7](screenshots/uji19_nonaktif_produk.jpeg) |
+| 20 | 2.6 | Hapus pelanggan yang punya pesanan | Pesan ramah, data tetap | ☑ Ya ☐ Tidak | [Screenshot 2.6](screenshots/uji20_hspus_pelanggan.jpeg) |
 | 21 | 2.6 | Tambah produk dengan harga -5 / nama kosong | Validasi server menolak dengan pesan jelas | ☑ Ya ☐ Tidak | [Screenshot](screenshots/21_validasi_produk.png) |
 | 22 | 2.4 | Cari produk dengan `' OR 1=1 --` | 0 produk (input diperlakukan sebagai teks) | ☑ Ya ☐ Tidak | [Screenshot](screenshots/22_sql_injection.png) |
 | 23 | 5.7 | Buka `admin` tanpa login / sebagai pelanggan | Dialihkan ke halaman masuk / ditolak | ☑ Ya ☐ Tidak | [Screenshot](screenshots/23_akses_admin.png) |
 | 24 | 2.6 | Daftar pelanggan > 10 baris | Paginasi muncul (10 baris/halaman) | ☑ Ya ☐ Tidak | [Halaman 1](screenshots/24_paginasi_halaman1.png), [Halaman 2](screenshots/24_paginasi_halaman2.png) |
+| 25 | 2.7 | Periksa riwayat perubahan status pesanan | Sistem menampilkan riwayat perubahan status pesanan sesuai data yang tersimpan | ☑ Ya ☐ Tidak | [Screenshot 2.7](screenshots/A-log-1-tabel.png), [Screenshot 2.7](screenshots/A-log-2-isi-tabel.png), [Screenshot 2.7](screenshots/A-log-3-detail.png) |
+| 26 | 2.7 | Uji pembatasan login setelah beberapa kali percobaan gagal | Sistem membatasi login dan menampilkan informasi bahwa akun atau login terkunci sesuai ketentuan sistem | ☑ Ya ☐ Tidak | [Screenshot 2.7](screenshots/A-login-1-terkunci.png), [Screenshot 2.7](screenshots/A-login-2-tabel.png) |
 
 > Pengujian otomatis (opsional, `tests/uji_otomatis.py`) memverifikasi baris 1–12 dan 13–24 secara terprogram.
 
