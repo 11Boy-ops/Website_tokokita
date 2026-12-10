@@ -30,6 +30,18 @@ $idx = array_search($h['status'], $langkah, true); ?>
       <dt>Jumlah jenis produk</dt><dd><b><?= (int) $ringkas['jumlah_jenis'] ?></b></dd></dl></div>
 </div>
 
+<div class="panel scroll"><h3>Riwayat Status</h3>
+<table>
+  <thead><tr><th>Waktu</th><th>Dari</th><th>Menjadi</th><th>Oleh</th></tr></thead>
+  <tbody>
+  <?php foreach ($riwayat as $r): ?>
+    <tr><td><?= e($r['diubah_pada']) ?></td><td><?= badge($r['status_lama']) ?></td><td><?= badge($r['status_baru']) ?></td><td><?= e($r['email'] ?? '–') ?></td></tr>
+  <?php endforeach; ?>
+  <?php if (!$riwayat): ?><tr><td colspan="4" class="muted">Belum ada perubahan status.</td></tr><?php endif; ?>
+  </tbody>
+</table>
+</div>
+
 <div class="panel scroll"><h3>Rincian Produk</h3>
 <table>
   <thead><tr><th>Produk</th><th class="num">Jumlah</th><th class="num">Harga Satuan</th><th class="num">Subtotal</th></tr></thead>
