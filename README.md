@@ -67,16 +67,34 @@ folder `app/` & `config/` dilindungi `.htaccess`.
 ## Struktur folder
 ```
 tokokita/
-├─ database/   01_schema_dan_data.sql, 02_tambahan.sql
-├─ config/     config.php, config.local.example.php
+├─ index.php                    pengalihan ke public/
+├─ .gitignore                   mengabaikan config/config.local.php dll.
+├─ README.md                    cara instalasi dan menjalankan
+├─ database/
+│  ├─ 01_schema_dan_data.sql    skrip dari dokumen latihan (struktur inti tidak diubah)
+│  └─ 02_tambahan.sql           4 tabel tambahan (users, produk_nonaktif,
+│                               log_status_pesanan, percobaan_login) + akun demo
+├─ config/
+│  ├─ config.php                koneksi DB dan TANGGAL_ACUAN
+│  ├─ config.local.example.php  contoh kredensial (salin menjadi config.local.php;
+│  │                            file config.local.php tidak di-commit)
+│  └─ .htaccess                 memblokir akses langsung lewat web
 ├─ app/
-│  ├─ core/        Database.php, helpers.php, Keranjang.php
-│  ├─ models/      semua query SQL (berkomentar kode soal)
-│  ├─ controllers/ logika halaman
-│  └─ views/       templat halaman (etalase, auth, admin)
-├─ public/     index.php (router), css/, js/
-├─ tests/      uji_otomatis.py (opsional)
-└─ docs/       panduan kelompok, lembar pengujian, saran laporan
+│  ├─ .htaccess                 memblokir akses langsung lewat web
+│  ├─ core/                     Database, helpers, Keranjang, LoginThrottle
+│  ├─ models/                   seluruh query SQL (berkomentar kode soal)
+│  ├─ controllers/              logika halaman
+│  └─ views/                    templat halaman (etalase, auth, admin)
+├─ public/                      index.php (router), css/style.css, js/app.js
+├─ tests/
+│  └─ uji_otomatis.py           uji otomatis (opsional)
+└─ docs/
+   ├─ PEMBAGIAN_TUGAS.md        panduan kelompok
+   ├─ LEMBAR_PENGUJIAN.md       lembar pengujian
+   ├─ SARAN_LAPORAN.md
+   ├─ CATATAN_TRANSAKSI.md
+   ├─ hasil_uji_silang_A.md
+   └─ screenshots/              bukti pengujian
 ```
 
 ## Batasan yang disadari
